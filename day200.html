@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <title>नगर माहिती</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    select, p { font-size: 18px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <h2>नगर निवडा</h2>
+  <select id="nagarSelect" onchange="showInfo()">
+    <option value="">-- नगर निवडा --</option>
+    <option value="pune">पुणे</option>
+    <option value="mumbai">मुंबई</option>
+    <option value="nashik">नाशिक</option>
+  </select>
+
+  <p id="info"></p>
+
+  <script>
+    function showInfo() {
+      const nagar = document.getElementById("nagarSelect").value;
+      let text = "";
+
+      if (nagar === "pune") {
+        text = "पुणे महाराष्ट्राची सांस्कृतिक राजधानी आहे. येथे शैक्षणिक व आयटी क्षेत्र प्रगत आहे.";
+      } else if (nagar === "mumbai") {
+        text = "मुंबई महाराष्ट्राची राजधानी आहे. ती आर्थिक केंद्र व बॉलिवूडची नगरी म्हणून ओळखली जाते.";
+      } else if (nagar === "nashik") {
+        text = "नाशिक धार्मिक व ऐतिहासिक शहर आहे. येथे कुंभमेळा आयोजित होतो.";
+      }
+
+      document.getElementById("info").innerText = text;
+    }
+  </script>
+</body>
+</html>
